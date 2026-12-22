@@ -40,6 +40,10 @@ npm run start
 - Para atualizar os cases, mantenha a capa e liste as fotos na ordem desejada em `gallery`. Cada ficha abre na landing. As descrições atuais são históricas.
 - Os metadados básicos ficam em `src/app/layout.tsx`. A prévia está com indexação desativada. Revise essa configuração e o domínio oficial quando a publicação for aprovada.
 
-## Pendências de conteúdo
+## Pendências internas de conteúdo
 
-Identidade definitiva, texto institucional atualizado, serviços vigentes, cases e fotos autorizados, logotipos de clientes e parceiros e canais oficiais da BM9.
+- **Identidade e texto institucional.** A versão atual usa uma assinatura tipográfica provisória. Validar o texto institucional e cadastrar o logotipo oficial em `brand.logo`.
+- **Serviços.** Os serviços exibidos vêm do portfólio histórico. Confirmar a oferta vigente e revisar os títulos e descrições em `services` antes da publicação.
+- **Portfólio e imagens.** Validar os cases, datas, locais e descrições com a BM9 e obter autorização para uso das fotos oficiais. As imagens atuais da abertura, história, serviços, capas, galerias e contato foram geradas por IA e estão identificadas como ilustrativas. Substituir pelos registros autorizados e atualizar `illustrative` e os textos alternativos.
+- **Clientes e parceiros.** Confirmar as marcas e obter os arquivos oficiais e a autorização para exibi-los. Cadastrar nome e arquivo em `partners` para que a seção e a faixa animada apareçam automaticamente.
+- **Canais de contato.** Validar o número e o endereço oficial do WhatsApp e os perfis oficiais do Instagram e Facebook. Os links passam a aparecer no cabeçalho (WhatsApp), na seção de contato e no rodapé conforme os endereços forem preenchidos em `channels`.

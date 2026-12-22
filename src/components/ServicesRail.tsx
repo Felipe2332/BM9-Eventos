@@ -111,7 +111,6 @@ export function ServicesRail() {
       <div ref={sticky} className="services-sticky">
         <div className="shell services-heading">
           <h2 id="services-title">O que faz o evento acontecer<span>.</span></h2>
-          <p>Serviços do portfólio histórico. Oferta atual em confirmação.</p>
         </div>
         <div className="shell">
           <div ref={viewport} id={railId} className="services-window" tabIndex={0}

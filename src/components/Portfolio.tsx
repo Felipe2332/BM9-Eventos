@@ -18,13 +18,12 @@ function CaseImage({
   decorative?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const showPhoto = !failed && Boolean(photo.src);
 
   return (
     <>
       <span className={styles.print}>
-        {failed || !photo.src ? (
-          <span className={styles.placeholder}>Fotografia em seleção</span>
-        ) : (
+        {showPhoto && (
           <Image
             src={photo.src}
             alt={decorative ? "" : photo.alt}
@@ -36,7 +35,7 @@ function CaseImage({
           />
         )}
       </span>
-      {photo.illustrative && (
+      {showPhoto && photo.illustrative && (
         <span className={styles.photoNote}>Imagem ilustrativa</span>
       )}
     </>
@@ -91,13 +90,10 @@ export function Portfolio() {
     <section id="portfolio" className={styles.portfolio} aria-labelledby="portfolio-title">
       <div className="shell">
         <div className={styles.intro}>
-          <div>
-            <p className={styles.eyebrow}>Portfólio</p>
-            <h2 id="portfolio-title" className={styles.title}>
-              O espetáculo,<br />em cena<span>.</span>
-            </h2>
-          </div>
-          <p className={styles.introCopy}>Uma seleção do acervo histórico da BM9.</p>
+          <p className={styles.eyebrow}>Portfólio</p>
+          <h2 id="portfolio-title" className={styles.title}>
+            O espetáculo,<br />em cena<span>.</span>
+          </h2>
         </div>
 
         <ul className={styles.projects}>
