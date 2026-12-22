@@ -149,22 +149,20 @@ button { font: inherit; }
 .contact::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#110e0c,#110c0adc 24%,#160d0a17 79%),linear-gradient(90deg,#1c0e0973,transparent 79%); }
 .contact-credit { inset: auto var(--gutter) 15px auto; }
 .contact-grid { display: grid; grid-template-columns: 1.65fr 1fr; align-items: end; gap: clamp(20px, 6vw, 100px); padding-block: 83px; }
-.contact-grid:not(:has(.contact-actions)) { grid-template-columns: minmax(0, 1fr); }
 .contact .eyebrow { margin-bottom: 17px; }
 .contact h2 { max-width: 13ch; font: 800 clamp(4.2rem, 8.9vw, 9.2rem)/.8 var(--heading); letter-spacing: -.026em; }
 .contact-actions { padding: 17px 0 0; border-top: 1px solid #fff9; }
 .button-contact { min-width: 162px; background: var(--accent); color: var(--ink); }
-.button-contact:hover { background: var(--white); }
-.contact-socials { display: flex; gap: 18px; font-size: .86rem; }
-.button-contact + .contact-socials { margin-top: 14px; }
+.button-contact:hover:not([aria-disabled]) { background: var(--white); }
+.contact-socials { display: flex; gap: 18px; margin-top: 14px; font-size: .86rem; }
 .contact-socials a { text-decoration: underline; }
 
 .footer { color: var(--paper); background: var(--black); padding-block: 45px 22px; }
 .footer-main { display: grid; grid-template-columns: 1.25fr 1fr .68fr; gap: 25px; padding-bottom: 31px; }
-.footer-main:not(:has(.footer-channels)) { grid-template-columns: 1.25fr 1fr; }
 .footer-brand p { margin-top: 12px; color: #d3c6b5; font-size: .83rem; }
 .footer-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: 8px 14px; font-size: .83rem; }
 .footer-channels { grid-template-columns: 1fr; justify-self: end; }
+.footer [aria-disabled] { color: #c6b7a4; }
 .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-end { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px 22px; border-top: 1px solid #fff4; padding-top: 15px; color: #d3c6b5; font-size: .73rem; }
 
@@ -249,7 +247,6 @@ button { font: inherit; }
   .hero-inner > .eyebrow { letter-spacing: .1em; font-size: .64rem; }
   .hero-actions .button { padding-inline: 11px; gap: 7px; }
   .footer-main { grid-template-columns: 1fr auto; }
-  .footer-main:not(:has(.footer-channels)) { grid-template-columns: minmax(0, 1fr); }
   .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 800px) and (prefers-reduced-motion: no-preference) {

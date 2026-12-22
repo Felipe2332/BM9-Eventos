@@ -8,6 +8,7 @@ type Channel = {
 type ChannelLinkProps = {
   channel: Channel;
   className?: string;
+  fallbackHref?: string;
   icon?: ReactNode;
   onClick?: () => void;
 };
@@ -15,12 +16,21 @@ type ChannelLinkProps = {
 export function ChannelLink({
   channel,
   className,
+  fallbackHref,
   icon,
   onClick,
 }: ChannelLinkProps) {
-  const { href, label } = channel;
+  const { label } = channel;
+  const href = channel.href ?? fallbackHref;
 
-  if (!href) return null;
+  if (!href) {
+    return (
+      <span aria-disabled="true" className={className} role="link">
+        {label}
+        {icon}
+      </span>
+    );
+  }
 
   return (
     <a className={className} href={href} onClick={onClick}>

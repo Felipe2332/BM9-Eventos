@@ -9,9 +9,6 @@ import { ServicesRail } from '@/components/ServicesRail'
 import { PartnerStrip } from '@/components/PartnerStrip'
 import { brand, channels, hero, history, navLinks, partners, closing, type Visual } from '@/content/site'
 
-const socialChannels = [channels.instagram, channels.facebook].filter((channel) => channel.href)
-const contactChannels = Object.values(channels).filter((channel) => channel.href)
-
 function Photo({ visual, sizes, priority = false, loading }: {
   visual: Visual
   sizes: string
@@ -117,16 +114,13 @@ function Contact() {
           <p className="eyebrow"><i aria-hidden="true" /> Contato</p>
           <h2 id="contact-title">O próximo grande evento pode ser o seu.</h2>
         </div>
-        {contactChannels.length > 0 && (
-          <div className="contact-actions">
-            <ChannelLink channel={channels.whatsapp} className="button button-contact" icon={<ArrowIcon />} />
-            {socialChannels.length > 0 && (
-              <div className="contact-socials">
-                {socialChannels.map((channel) => <ChannelLink key={channel.label} channel={channel} />)}
-              </div>
-            )}
+        <div className="contact-actions">
+          <ChannelLink channel={channels.whatsapp} className="button button-contact" icon={<ArrowIcon />} />
+          <div className="contact-socials">
+            <ChannelLink channel={channels.instagram} />
+            <ChannelLink channel={channels.facebook} />
           </div>
-        )}
+        </div>
       </div>
       {closing.illustrative && <small className="contact-credit">Imagem ilustrativa</small>}
     </section>
@@ -143,11 +137,9 @@ function Footer() {
           <nav aria-label="Navegação do rodapé" className="footer-links">
             {navLinks.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
           </nav>
-          {contactChannels.length > 0 && (
-            <div className="footer-links footer-channels" aria-label="Canais de contato">
-              {contactChannels.map((channel) => <ChannelLink key={channel.label} channel={channel} />)}
-            </div>
-          )}
+          <div className="footer-links footer-channels" aria-label="Canais de contato">
+            <ChannelLink channel={channels.whatsapp} /><ChannelLink channel={channels.instagram} /><ChannelLink channel={channels.facebook} />
+          </div>
         </div>
         <div className="footer-end">
           <p>© {year} {brand.name}. Todos os direitos reservados.</p>
