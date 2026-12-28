@@ -101,7 +101,8 @@ button { font: inherit; }
 .services-heading { margin-bottom: clamp(22px, 3vw, 38px); }
 .services-heading h2 { font: 800 clamp(3.45rem, 7.2vw, 7.7rem)/.82 var(--heading); letter-spacing: -.024em; max-width: 19ch; }
 .services-heading h2 span { color: var(--accent); }
-.services-window { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #98715e #25211d; }
+.services-window { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.services-window::-webkit-scrollbar { display: none; }
 .services-track { --card: 77%; --gap: clamp(12px, 1.5vw, 24px); position: relative; display: flex; gap: var(--gap); }
 .services-track::after { content: ''; flex: 0 0 max(0px, calc(100% - var(--card) - var(--gap))); align-self: stretch; }
 .service { position: relative; isolation: isolate; flex: 0 0 var(--card); min-width: 0; overflow: clip; display: grid; align-items: end; min-height: 320px; padding: clamp(16px, 3vw, 41px); background: #251c17; scroll-snap-align: start; }
@@ -234,7 +235,7 @@ button { font: inherit; }
   .services-track { --card: 84%; align-items: end; }
   .service { height: clamp(335px, 69vw, 500px); }
   .service:nth-child(3n + 2), .service:nth-child(3) { flex-basis: calc(var(--card) * .82); height: clamp(280px, 57vw, 415px); min-height: 0; }
-  .service:nth-child(3n + 2) .service-copy, .service:nth-child(3) .service-copy { max-width: 20ch; }
+  .service:nth-child(3n + 2) p, .service:nth-child(3) p { max-width: 20ch; }
   .service h3 { font-size: clamp(2.5rem, 8vw, 4.3rem); }
   .contact { min-height: max(675px, 91svh); }
   .contact-grid { grid-template-columns: 1fr; gap: 27px; padding-block: 74px; }
@@ -246,6 +247,7 @@ button { font: inherit; }
   .hero h1 em { font-size: .57em; }
   .hero-inner > .eyebrow { letter-spacing: .1em; font-size: .64rem; }
   .hero-actions .button { padding-inline: 11px; gap: 7px; }
+  .service h3 { font-size: clamp(2.1rem, 11.2vw, 2.5rem); }
   .footer-main { grid-template-columns: 1fr auto; }
   .footer-brand { grid-column: 1 / -1; }
 }
